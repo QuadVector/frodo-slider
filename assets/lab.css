@@ -1,0 +1,477 @@
+@import 'guide.css';
+
+.lab {
+	padding-block: 35px 100px;
+	max-width: 1560px;
+}
+.lab h1 {
+	font-size: clamp(39px, 4vw, 65px);
+	font-weight: 620;
+	letter-spacing: -0.043em;
+}
+.lab-title,
+.saved,
+.saved button,
+.tabs,
+.angle-control,
+.inspector header,
+#reset,
+.field {
+	display: flex;
+	align-items: center;
+}
+#jump-code {
+	display: none;
+}
+@media (max-width: 920px) {
+	#jump-code {
+		display: inline-flex;
+		gap: 8px;
+		align-items: center;
+		min-height: 44px;
+		color: #ff9e71;
+		font-size: 14px;
+	}
+	.lab-title .saved {
+		flex-basis: 100%;
+	}
+}
+.lab-title {
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: 14px;
+}
+.saved {
+	gap: 18px;
+}
+.saved button,
+#reset {
+	gap: 8px;
+	font-size: 14px;
+	letter-spacing: -0.02em;
+	color: #c5cfdf;
+	min-height: 40px;
+}
+.saved button:hover,
+#reset:hover {
+	color: white;
+}
+.saved #open-preset i {
+	transform: rotate(180deg);
+}
+.saved #save-preset {
+	border: 1px solid var(--line);
+	border-radius: 50px;
+	padding: 10px 16px;
+}
+.saved #save-preset:hover {
+	border-color: #ff8c60;
+}
+#preset-status:not(:empty) {
+	font-size: 14px;
+	color: #8ee4d4;
+	margin-top: 12px;
+}
+#preset-status.warning:not(:empty) {
+	color: #ffa87a;
+}
+.monitor,
+.inspector {
+	border-radius: 16px;
+	border: 1px solid var(--line);
+	background: #0e1621;
+	overflow: hidden;
+}
+.monitor {
+	container-type: inline-size;
+	background: #080e17;
+	padding-block: clamp(14px, 2.4vh, 26px);
+}
+#preview {
+	margin-inline: auto;
+	width: min(92cqw, clamp(264px, 44svh, 495px));
+	--frodo-offset: 14px;
+}
+.angle-control {
+	display: flex;
+	border-top: 1px solid var(--line);
+	padding: 14px 20px 0;
+	margin-top: 16px;
+	gap: 16px;
+	color: var(--muted);
+	font-size: 14px;
+}
+#angle {
+	font: 15px var(--mono);
+	min-width: 4ch;
+	text-align: right;
+}
+input[type='range'] {
+	margin: 0;
+	accent-color: var(--orange);
+	width: 100%;
+	height: 28px;
+	cursor: pointer;
+	min-width: 0;
+}
+#code-hint {
+	padding: 12px 20px;
+	border-top: 1px solid var(--line);
+	font-size: 13px;
+	color: var(--muted);
+	overflow-wrap: anywhere;
+}
+.snippet {
+	margin: 0;
+	width: 100%;
+	max-width: 100%;
+	align-self: start;
+}
+.snippet pre {
+	max-height: 335px;
+	scrollbar-width: thin;
+}
+.snippet pre:focus-visible {
+	outline-offset: -3px;
+}
+.snippet header {
+	padding-block: 7px;
+	gap: 8px;
+}
+.tabs {
+	gap: clamp(10px, 1.3vw, 19px);
+	flex-wrap: wrap;
+}
+.snippet .tabs button {
+	color: var(--muted);
+}
+.tabs button,
+#copy {
+	min-height: 41px;
+}
+#copy {
+	justify-content: center;
+	min-width: 40px;
+}
+.snippet .tabs [aria-pressed='true'],
+.snippet .tabs button:hover {
+	color: #ff915d;
+}
+.inspector {
+	grid-area: settings;
+	padding-inline: 22px;
+}
+.inspector header {
+	padding: 11px 0;
+	justify-content: space-between;
+}
+.lab h2 {
+	font-size: 21px;
+	font-weight: 570;
+	letter-spacing: -0.035em;
+}
+#reset {
+	font-size: 13px;
+}
+.inspector details {
+	border-top: 1px solid var(--line);
+	padding: 14px 0;
+}
+.inspector summary {
+	cursor: pointer;
+	list-style: none;
+	font-size: 16px;
+	letter-spacing: -0.025em;
+	font-weight: 540;
+}
+.inspector summary::-webkit-details-marker {
+	display: none;
+}
+.inspector summary::after {
+	content: '+';
+	float: right;
+	font-weight: 350;
+	color: var(--muted);
+	font-size: 19px;
+}
+.inspector [open] summary::after {
+	content: '−';
+	color: var(--orange);
+}
+.inspector .inline {
+	border-top: 1px solid var(--line);
+	width: 100%;
+	justify-content: start;
+	padding: 17px 0;
+	font-size: 14px;
+}
+.field {
+	flex-wrap: wrap;
+	justify-content: space-between;
+	gap: 3px 8px;
+	min-height: 34px;
+	margin: 12px 0 4px;
+	color: #c1cbd9;
+	font-size: 14px;
+}
+.field output {
+	color: #ffa479;
+	font: 14px var(--mono);
+}
+.field select {
+	min-width: 0;
+	padding: 7px 8px;
+	font-size: 14px;
+	background: #16212f;
+	border-radius: 8px;
+	border: 1px solid var(--line);
+	color: white;
+	width: 54%;
+}
+.field input[type='checkbox'] {
+	width: 24px;
+	height: 24px;
+	accent-color: var(--orange);
+	cursor: pointer;
+}
+.field:has([disabled]) {
+	color: #9ba9b9;
+}
+.field input:disabled {
+	cursor: default;
+}
+/* Один холст для всех примеров. */
+.workbench {
+	display: grid;
+	grid-template-areas: 'nav preview settings' 'nav code settings';
+	grid-template-columns: clamp(178px, 15vw, 218px) minmax(0, 1fr) clamp(304px, 25vw, 370px);
+	grid-template-rows: auto 1fr;
+	align-items: start;
+	gap: 20px clamp(17px, 2vw, 34px);
+	margin-top: 32px;
+}
+.workbench > * {
+	min-width: 0;
+}
+.demo {
+	grid-area: preview;
+}
+.snippet {
+	grid-area: code;
+}
+.inspector form {
+	display: flex;
+	flex-direction: column;
+}
+#examples-list {
+	grid-area: nav;
+	position: sticky;
+	top: calc(var(--nav) + 22px);
+}
+#examples-list h3 {
+	font-weight: 580;
+	letter-spacing: -0.02em;
+	font-size: 17px;
+	margin: 0 0 7px;
+}
+#examples-list h3:not(:first-child) {
+	margin-top: 23px;
+}
+#examples-list a {
+	display: block;
+	font-size: 14px;
+	padding: 8px 0 8px 15px;
+	color: var(--muted);
+	border-left: 1px solid var(--line);
+	transition: color 0.15s;
+}
+#examples-list a:hover {
+	color: white;
+}
+#examples-list a[aria-current] {
+	color: #ff9869;
+	border-color: var(--orange);
+	box-shadow: inset 1px 0 var(--orange);
+	font-weight: 550;
+}
+#example-choice {
+	display: none;
+	width: 100%;
+	min-height: 46px;
+	background: #101a27;
+	border-radius: 9px;
+	border: 1px solid var(--line);
+	padding: 9px 13px;
+	font-size: 16px;
+}
+.demo-title {
+	margin: 0 0 18px;
+}
+#example-title {
+	font-size: clamp(24px, 2vw, 32px);
+	line-height: 1.15;
+	letter-spacing: -0.034em;
+}
+#description {
+	font-size: 15px;
+	color: #b5c1d1;
+	margin-top: 8px;
+	max-width: 65ch;
+	text-wrap: pretty;
+}
+@media (min-width: 1101px) and (max-width: 1350px) {
+	.lab {
+		width: 93%;
+	}
+	.inspector {
+		padding-inline: 16px;
+	}
+	.snippet header {
+		padding-inline: 12px;
+	}
+	.snippet .tabs {
+		gap: 12px;
+	}
+}
+@media (max-height: 710px) {
+	#examples-list {
+		position: static;
+	}
+}
+@media (max-width: 1100px) {
+	#examples-list {
+		display: none;
+	}
+	#example-choice {
+		display: block;
+		grid-area: nav;
+	}
+	.workbench {
+		grid-template-columns: minmax(0, 1fr) 310px;
+		grid-template-areas: 'nav settings' 'preview settings' 'code settings';
+		grid-template-rows: auto auto 1fr;
+		gap: 18px;
+	}
+	.inspector {
+		padding-inline: 16px;
+	}
+	#example-title {
+		display: none;
+	}
+	#description {
+		margin-top: 0;
+	}
+}
+@media (max-width: 920px) {
+	.lab {
+		max-width: 690px;
+		padding-block: 24px 48px;
+	}
+	.workbench {
+		display: flex;
+		flex-direction: column;
+		align-items: stretch;
+		margin-top: 20px;
+		gap: 16px;
+	}
+	.field {
+		font-size: 15px;
+	}
+	.field select {
+		font-size: 16px;
+	}
+	.snippet pre {
+		white-space: pre-wrap;
+		overflow-wrap: anywhere;
+	}
+	.demo-title {
+		margin-bottom: 14px;
+	}
+}
+@media (max-width: 600px) {
+	.lab-title {
+		gap: 12px;
+	}
+	.saved {
+		gap: 14px;
+	}
+	.saved button {
+		font-size: 13px;
+		gap: 6px;
+	}
+	.saved #save-preset {
+		padding: 7px 10px;
+	}
+	.snippet header {
+		padding: 6px 10px;
+	}
+	.snippet .tabs button {
+		font-size: 12px;
+	}
+	#copy {
+		font-size: 0;
+		gap: 0;
+		flex: none;
+		min-width: 30px;
+	}
+	#copy i {
+		font-size: 16px;
+	}
+	.tabs {
+		gap: 12px;
+	}
+	#description {
+		font-size: 14px;
+	}
+}
+@container (max-width: 390px) {
+	#preview {
+		--frodo-arrow-size: 42px;
+		--frodo-gap: 6px;
+	}
+}
+@media (max-width: 365px) {
+	.saved {
+		gap: 8px;
+		flex-wrap: wrap;
+	}
+	.saved button {
+		font-size: 12px;
+	}
+	.field select {
+		width: 100%;
+	}
+	#angle {
+		font-size: 13px;
+	}
+	.angle-control {
+		gap: 7px;
+	}
+	.tabs {
+		gap: 7px;
+	}
+	.snippet .tabs button {
+		font-size: 11px;
+	}
+}
+
+/* Компактные вкладки кода сохраняют порядок и на узких экранах. */
+.workbench .snippet { container-type: inline-size; }
+.workbench .snippet .tabs { flex-wrap: wrap; row-gap: 0; min-width: 0; }
+.workbench .snippet .tabs button { white-space: nowrap; }
+@container (max-width: 570px) {
+	.workbench .snippet header { padding-inline: 12px; gap: 8px; }
+	.workbench .snippet .tabs { column-gap: 12px; }
+	.workbench .snippet .tabs button { font-size: 13px; }
+	.workbench .snippet #copy { font-size: 0; gap: 0; flex: none; min-width: 32px; }
+	.workbench .snippet #copy i { font-size: 16px; }
+}
+@container (max-width: 420px) {
+	.workbench .snippet header { padding-inline: 8px; }
+	.workbench .snippet .tabs { column-gap: 9px; }
+	.workbench .snippet .tabs button { font-size: 12px; }
+}
+@container (max-width: 375px) {
+	.workbench .snippet .tabs { column-gap: 7px; }
+	.workbench .snippet .tabs button { font-size: 11px; }
+}

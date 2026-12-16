@@ -1,0 +1,1055 @@
+<!doctype html>
+<html lang="ru">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Документация FrodoSlider.js 1.0</title>
+		<meta
+			name="description"
+			content="Подключение FrodoSlider.js, интерактивная галерея, настройка жестов и автопоказа, методы, события и примеры кода."
+		/>
+		<meta name="theme-color" content="#070c14" />
+		<link rel="icon" href="assets/mark.svg" type="image/svg+xml" />
+		<link rel="stylesheet" href="assets/site.css" />
+		<link rel="stylesheet" href="assets/guide.css" />
+	</head>
+	<body class="docs">
+		<header class="top">
+			<div class="wrap bar">
+				<a class="brand" href="index.html" aria-label="Главная страница FrodoSlider.js">
+					<img src="assets/mark.svg" alt="" width="34" height="34" />FrodoSlider.js
+				</a>
+				<nav id="navigation" aria-label="Меню">
+					<a href="index.html">Главная</a>
+					<a href="examples.html">Примеры</a>
+					<a href="docs.html" aria-current="page">Документация</a>
+				</nav>
+				<a class="btn glass download" aria-label="Скачать FrodoSlider.js v1.0"
+						href="downloads/FrodoSlider-1.0.zip" download>
+					<i data-icon="download"></i>Скачать v1.0
+				</a>
+				<button class="menu round" aria-label="Меню" aria-controls="navigation" aria-expanded="false">
+					<i data-icon="menu"></i>
+				</button>
+			</div>
+		</header>
+		<main class="wrap guide">
+			<aside aria-label="Справочник">
+				<div class="guide-head">
+					<strong>Документация <small>1.0</small></strong>
+					<button type="button" class="guide-toggle" aria-expanded="false" aria-controls="sections">
+						Разделы <i data-icon="down"></i>
+					</button>
+					<label class="guide-search">
+						<svg
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+							stroke-linecap="round"
+							aria-hidden="true"
+						>
+							<circle cx="10" cy="10" r="7" />
+							<path d="M15 15L21 21" />
+						</svg>
+						<input
+							type="search"
+							placeholder="Поиск по API"
+							aria-label="Поиск по настройкам и API"
+							aria-controls="found"
+							autocomplete="off"
+							spellcheck="false"
+						/>
+						<kbd>/</kbd>
+					</label>
+				</div>
+				<div class="guide-tree">
+					<nav id="sections" aria-label="Содержание">
+						<div>
+							<h2>Подключение</h2>
+							<a href="#start">Быстрый старт</a>
+							<a href="#install">Файлы и сборки</a>
+							<a href="#module">Подключение ES-модуля</a>
+							<a href="#typescript">TypeScript</a>
+							<a href="#slides">Снимки и загрузка</a>
+						</div>
+						<div>
+							<h2>Настройки</h2>
+							<a href="#options">Галерея</a>
+							<a href="#motion">Вращение и жесты</a>
+							<a href="#autoplay">Автопоказ</a>
+							<a href="#ring">Обод и гравировка</a>
+						</div>
+						<div>
+							<h2>API JavaScript</h2>
+							<a href="#methods">Методы</a>
+							<a href="#state">Свойства</a>
+							<a href="#events">События</a>
+						</div>
+						<div>
+							<h2>Справка</h2>
+							<a href="#recipes">Примеры интеграции</a>
+							<a href="#rendering">Геометрия и свет</a>
+							<a href="#faq">Частые вопросы</a>
+							<a href="#rights">Авторство и лицензии</a>
+						</div>
+					</nav>
+					<div id="found" hidden>
+						<div role="status" aria-live="polite"></div>
+						<div class="hits"></div>
+					</div>
+				</div>
+			</aside>
+
+			<article>
+				<!-- Блок с кодом и живой пример используют один и тот же набор фотографий. -->
+				<section class="chapter" id="start">
+					<h1>Быстрый старт</h1>
+					<p class="lead">
+						По умолчанию кольцо вращается влево и вправо. За один переход оно поворачивается на 180°.
+						Попробуйте разные режимы вращения. Код под примером изменится вместе с режимом.
+					</p>
+					<div class="sample">
+						<div class="sample-picker" role="group" aria-label="Режим вращения">
+							<button type="button" data-axis="y" aria-pressed="true">Влево и вправо</button>
+							<button type="button" data-axis="free" aria-pressed="false">Свободно</button>
+							<button type="button" data-axis="x" aria-pressed="false">Вверх и вниз</button>
+						</div>
+						<p id="gesture-hint" aria-live="polite"></p>
+						<div class="sample-view">
+							<div id="live-ring"></div>
+						</div>
+						<pre id="live-html" data-caption="Готовый HTML"><code>&lt;div id="gallery" style="max-width: 480px; margin: auto"&gt;
+	&lt;img src="assets/images/1.jpg" alt="Вершина на закате"&gt;
+	&lt;img src="assets/images/2.jpg" alt="Горное озеро"&gt;
+	&lt;img src="assets/images/3.jpg" alt="Песчаные дюны"&gt;
+&lt;/div&gt;
+
+&lt;script src="dist/FrodoSlider.min.js"&gt;&lt;/script&gt;
+&lt;script&gt;
+	const slider = new FrodoSlider('#gallery', { axis: 'y' });
+&lt;/script&gt;</code></pre>
+					</div>
+					<p>
+						Скопируйте код в HTML-файл рядом с <code>index.html</code>. Откройте его в браузере
+						или запустите <a href="examples.html#minimal">минимальный пример</a>. Для своего сайта перенесите скрипт
+						и замените пути к фотографиям.
+					</p>
+					<a class="guide-action" href="examples.html"><i data-icon="sliders"></i>Открыть конструктор примеров</a>
+				</section>
+
+				<section class="chapter" id="install" data-search="подключение установка модуль ES import типы typescript">
+					<h2>Файлы и сборки</h2>
+					<p>
+						Для обычной страницы достаточно одного скрипта. Задайте ширину контейнера через CSS. Библиотека создаст
+						квадратный холст во всю его ширину. Стили, шрифт и фон демонстрации подключать не нужно.
+					</p>
+					<div class="scroll-table">
+						<table>
+							<thead>
+								<tr>
+									<th>Файл</th>
+									<th>Когда использовать</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr id="build-browser">
+									<td><code>dist/FrodoSlider.min.js</code></td>
+									<td>Готовая сжатая версия для тега <code>&lt;script&gt;</code>. Работает с локального диска.</td>
+								</tr>
+								<tr id="build-readable">
+									<td><code>dist/FrodoSlider.js</code></td>
+									<td>
+										Читаемая сборка с комментариями для отладки в браузере. Рядом с ней оставьте
+										<code>FrodoSlider.js.map</code>, чтобы видеть исходники TypeScript в инструментах разработчика.
+									</td>
+								</tr>
+								<tr id="build-esm">
+									<td><code>dist/FrodoSlider.mjs</code></td>
+									<td>
+										<a href="#module">ES-модуль для сборщика</a> или тега <code>&lt;script type="module"&gt;</code>. Для прямого импорта в
+										браузере запустите HTTP-сервер.
+									</td>
+								</tr>
+								<tr id="build-types">
+									<td>
+										<code>dist/FrodoSlider.d.ts</code><br />
+										<code>dist/FrodoSlider.d.mts</code>
+									</td>
+									<td>
+										Типы для обычной сборки и ES-модуля. Оставьте их рядом с соответствующими скриптами.
+										<a href="#typescript">Пример на TypeScript</a>.
+									</td>
+								</tr>
+								<tr id="build-source">
+									<td><code>src/</code></td>
+									<td>
+										Исходные модули TypeScript с документацией JSDoc на английском языке. См.
+										<a href="#source-map">карту исходников</a>.
+									</td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+				</section>
+
+				<section class="chapter" id="module" data-search="esm es module import сборщики подключение FrodoSlider.mjs">
+					<h2>Подключение ES-модуля</h2>
+					<p>Если вы используете сборщик, импортируйте FrodoSlider и передайте конструктору селектор галереи.</p>
+					<pre data-caption="HTML"><code>&lt;div id="gallery"&gt;
+	&lt;img src="assets/images/1.jpg" alt="Горы"&gt;
+	&lt;img src="assets/images/2.jpg" alt="Озеро"&gt;
+&lt;/div&gt;</code></pre>
+					<pre data-caption="app.js"><code>import FrodoSlider from './dist/FrodoSlider.mjs';
+
+const slider = new FrodoSlider('#gallery', {
+	arrows: true,
+	dots: true
+});</code></pre>
+				</section>
+
+				<section
+					class="chapter"
+					id="typescript"
+					data-search="ts типы typescript frodoslider.options события сборка разработка"
+				>
+					<h2>TypeScript</h2>
+					<p>
+						Скопируйте <code>FrodoSlider.mjs</code> и <code>FrodoSlider.d.mts</code> в папку
+						<code>dist</code> рядом с вашим <code>app.ts</code>. В HTML добавьте пустой контейнер
+						<code>&lt;div id="gallery"&gt;&lt;/div&gt;</code>. Пути к фотографиям укажите относительно страницы.
+					</p>
+					<pre data-caption="app.ts"><code>import FrodoSlider from './dist/FrodoSlider.mjs';
+
+const host = document.querySelector&lt;HTMLElement&gt;('#gallery');
+if (!host) throw new Error('Галерея не найдена');
+
+const options: FrodoSlider.Options = {
+	slides: [
+		{ src: 'assets/images/1.jpg', alt: 'Вершина на закате' },
+		{ src: 'assets/images/2.jpg', alt: 'Горное озеро' }
+	]
+};
+
+/** Log the visible slide whenever the image changes. */
+host.addEventListener('frodo:change', ({ detail }) =&gt; {
+	console.log('Кадр', detail.index + 1, 'из', detail.slider.length);
+});
+
+const slider = new FrodoSlider(host, options);
+slider.ready.then(() =&gt; console.log('Галерея готова'));</code></pre>
+					<p>
+						Тип <code>FrodoSlider.Options</code> подсказывает имена параметров и допустимые значения.
+					</p>
+					<h3 id="source-map">Карта исходников</h3>
+					<p>
+						Если хотите изменить поведение самой библиотеки, откройте нужный модуль в <code>src</code>. Пути в
+						таблице указаны относительно этой папки.
+					</p>
+					<div class="scroll-table">
+						<table>
+							<thead>
+								<tr>
+									<th>Модуль</th>
+									<th>Что можно изменить</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr id="source-entry">
+									<td><code>browser.ts</code></td>
+									<td>Экспорт конструктора для обычного тега <code>script</code> и CommonJS.
+										ES-модуль собирается напрямую из <code>FrodoSlider.ts</code>.</td>
+								</tr>
+								<tr id="source-class">
+									<td><code>FrodoSlider.ts</code></td>
+									<td>Команды слайдера, обработка жестов, клавиатура и таймер автопоказа.</td>
+								</tr>
+								<tr id="source-navigation">
+									<td><code>navigation.ts</code></td>
+									<td>Стрелки и точки, стили навигации и обновление активного кадра.</td>
+								</tr>
+								<tr id="source-settings">
+									<td><code>api.d.ts</code><br />
+										<code>options.ts</code></td>
+									<td>Публичные типы, значения по умолчанию и проверка входных параметров.</td>
+								</tr>
+								<tr id="source-motion">
+									<td><code>motion.ts</code><br />
+										<code>math.ts</code></td>
+									<td>Сохранение скорости при повторных кликах, расчёт угла и циклических индексов.</td>
+								</tr>
+								<tr id="source-ring">
+									<td><code>render/Ring.ts</code><br />
+										<code>render/photo.ts</code></td>
+									<td>Прорисовка кадра, геометрия отверстия и маска неподвижной фотографии.</td>
+								</tr>
+								<tr id="source-gold">
+									<td>
+										<code>render/mesh.ts</code><br />
+										<code>render/glyphs.ts</code><br />
+										<code>render/glints.ts</code>
+									</td>
+									<td>Профиль обода, штрихи гравировки и положение бликов.</td>
+								</tr>
+								<tr id="source-webgl">
+									<td>
+										<code>render/webgl.ts</code><br />
+										<code>render/shaders.ts</code><br />
+										<code>render/canvas.ts</code>
+									</td>
+									<td>Управление WebGL 2, отражения в шейдерах GLSL и резервная отрисовка Canvas 2D.</td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+					<p>
+						Для первой сборки запустите обе команды в папке с <code>package.json</code>. После правок достаточно
+						повторить вторую. Она проверит типы и пересоберёт <code>dist</code>.
+					</p>
+					<pre data-caption="Терминал"><code>npm ci
+npm run build</code></pre>
+					<a class="guide-action" href="DEVELOPMENT.md"><i data-icon="book"></i>Руководство по разработке</a>
+				</section>
+
+				<section
+					class="chapter"
+					id="slides"
+					data-search="фото список изображения alt src ошибки файлы url картинки"
+				>
+					<h2>Снимки и загрузка</h2>
+					<p>
+						Если в контейнере уже есть <code>&lt;img&gt;</code>, библиотека возьмёт их в порядке разметки. Для
+						пустого контейнера передайте в <code>slides</code> список адресов или объектов с полями
+						<code>src</code> и <code>alt</code>. Нужен хотя бы один снимок. Пути считаются относительно
+						HTML-страницы.
+					</p>
+					<pre><code>const slider = new FrodoSlider('#gallery', {
+	slides: [
+		{ src: 'assets/images/1.jpg', alt: 'Вершина на закате' },
+		{ src: 'assets/images/4.jpg', alt: 'Северное сияние' },
+		{ src: 'assets/images/5.jpg', alt: 'Водопад Скогафосс' }
+	],
+	startIndex: 1
+});</code></pre>
+					<p>
+						Здесь первым появится северное сияние. Нумерация начинается с нуля. Компонент берёт центральный квадрат
+						фотографии без растяжения. Чтобы важная деталь точно попала в круг, расположите её ближе к центру
+						исходного снимка.
+					</p>
+					<h3 id="loading">Как отследить ошибку загрузки</h3>
+					<p>
+						Установите обработчик на контейнер до создания экземпляра. Все изображения запрашиваются сразу. Событие
+						<code>frodo:ready</code> и промис <code>slider.ready</code> сообщают о завершении всех попыток загрузки,
+						включая неудачные. Номера кадров сохраняются.
+					</p>
+					<pre><code>const host = document.querySelector('#gallery');
+
+host.addEventListener('frodo:error', ({ detail }) =&gt; {
+	console.warn('Не загрузился кадр', detail.index + 1, detail.src);
+});
+
+const slider = new FrodoSlider(host);
+slider.ready.then(() =&gt; console.log('Кадров в списке', slider.length));</code></pre>
+				</section>
+
+				<!-- Постоянные id нужны для прямых ссылок и поиска в справочнике. -->
+				<section class="chapter" id="options" data-search="настройки параметры defaults">
+					<h2>Галерея</h2>
+					<p>
+						Передайте настройки вторым аргументом конструктора. Достаточно указать те, которые вы хотите изменить.
+						Полный набор исходных значений доступен в <code>FrodoSlider.defaults</code>.
+					</p>
+					<div class="scroll-table">
+						<table>
+							<thead>
+								<tr>
+									<th>Параметр</th>
+									<th>Тип</th>
+									<th>По умолчанию</th>
+									<th>Действие</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr id="option-slides">
+									<td><code>slides</code></td>
+									<td>список</td>
+									<td data-label="По умолчанию"><code>null</code></td>
+									<td>
+										Массив URL, объектов <code>{ src, alt }</code> или элементов <code>img</code>. Без списка
+										используются изображения внутри контейнера.
+									</td>
+								</tr>
+								<tr id="option-startIndex">
+									<td><code>startIndex</code></td>
+									<td>целое</td>
+									<td data-label="По умолчанию"><code>0</code></td>
+									<td>Индекс начального кадра от нуля до <code>length - 1</code>.</td>
+								</tr>
+								<tr id="option-loop">
+									<td><code>loop</code></td>
+									<td>boolean</td>
+									<td data-label="По умолчанию"><code>true</code></td>
+									<td>
+										Переход между последним и первым кадрами в обе стороны. При <code>false</code> действуют
+										<a href="examples.html#bounds">границы списка</a>, автопоказ останавливается на последнем кадре.
+									</td>
+								</tr>
+								<tr id="option-arrows">
+									<td><code>arrows</code></td>
+									<td>boolean</td>
+									<td data-label="По умолчанию"><code>true</code></td>
+									<td>Стрелки под кольцом. При <code>loop: false</code> стрелка назад отключается в начале списка, вперёд — в конце.</td>
+								</tr>
+								<tr id="option-dots">
+									<td><code>dots</code></td>
+									<td>boolean</td>
+									<td data-label="По умолчанию"><code>true</code></td>
+									<td>По одной точке на каждый снимок. Нажатие открывает выбранный кадр. Активная точка отмечена атрибутом <code>aria-current="true"</code>.</td>
+								</tr>
+								<tr id="option-label">
+									<td><code>label</code></td>
+									<td>string</td>
+									<td data-label="По умолчанию"><code>'Фотогалерея'</code></td>
+									<td>
+										Доступное имя галереи. К нему добавляются описание текущего снимка из <code>alt</code> и номер
+										кадра.
+									</td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+					<p>Если в галерее один снимок или оба параметра отключены, слайдер не создаёт панель навигации.
+						<a href="#arrows">Как изменить расположение и цвет кнопок</a>.</p>
+					<p>
+						Проверьте, что контейнер найден, у всех снимков есть непустой адрес, а начальный индекс попадает в
+						список. При ошибке в этих данных конструктор выбросит <code>TypeError</code> или
+						<code>RangeError</code>.
+					</p>
+				</section>
+
+				<section
+					class="chapter"
+					id="motion"
+					data-search="сенсор свайп мышь 180 наклон направление жесты влево вправо горизонтальное перелистывание"
+				>
+					<h2>Вращение и жесты</h2>
+					<p>
+						По умолчанию кольцо вращается вокруг вертикальной оси <code>y</code>. Движение влево открывает следующий
+						кадр, вправо — предыдущий. Во всех режимах соседние кадры разделяет поворот на 180°.
+					</p>
+					<div class="scroll-table">
+						<table>
+							<thead>
+								<tr>
+									<th>Параметр</th>
+									<th>Тип</th>
+									<th>По умолчанию</th>
+									<th>Действие</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr id="option-axis">
+									<td><code>axis</code></td>
+									<td>string</td>
+									<td data-label="По умолчанию"><code>'y'</code></td>
+									<td>
+										<code>'y'</code> — перелистывание влево и вправо. <code>'x'</code> —
+										<a href="examples.html#vertical">вверх и вниз</a>. <code>'free'</code> —
+										<a href="#free">свободное вращение</a> с горизонтальной сменой кадров.
+									</td>
+								</tr>
+								<tr id="option-drag">
+									<td><code>drag</code></td>
+									<td>boolean</td>
+									<td data-label="По умолчанию"><code>true</code></td>
+									<td>
+										Управление мышью, пальцем и стилусом. Эта настройка не влияет на кнопки,
+										клавиатуру и программные команды.
+									</td>
+								</tr>
+								<tr id="option-sensitivity">
+									<td><code>sensitivity</code></td>
+									<td>number</td>
+									<td data-label="По умолчанию"><code>1</code></td>
+									<td>
+										Чувствительность от <code>0.05</code> до <code>12</code>. При единице движение на ширину холста
+										соответствует повороту на 180°.
+									</td>
+								</tr>
+								<tr id="option-snap">
+									<td><code>snap</code></td>
+									<td>boolean</td>
+									<td data-label="По умолчанию"><code>true</code></td>
+									<td>
+										После отпускания кольцо доворачивается до открытого кадра. Быстрый свайп может завершить
+										переход. При <code>false</code> кольцо сохраняет
+										<a href="examples.html#manual">текущий угол</a>.
+									</td>
+								</tr>
+								<tr id="option-keyboard">
+									<td><code>keyboard</code></td>
+									<td>boolean</td>
+									<td data-label="По умолчанию"><code>true</code></td>
+									<td>Позволяет выбрать кольцо клавишей Tab и управлять им с клавиатуры.</td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+					<h3 id="free">Свободное вращение</h3>
+					<p>
+						Для наклона и диагональных жестов укажите <code>axis: 'free'</code> при создании слайдера. Движение по
+						вертикали наклоняет кольцо, сохраняя текущий снимок. Движение по горизонтали перелистывает кадры.
+					</p>
+					<pre><code>const slider = new FrodoSlider('#gallery', {
+	axis: 'free',
+	snap: false // Сохранить наклон после отпускания кольца
+});</code></pre>
+					<p>Если хотите, чтобы кольцо выравнивалось после жеста, уберите <code>snap: false</code>.</p>
+					<a class="guide-action" href="examples.html#free">
+						<i data-icon="right"></i>Открыть пример свободного вращения
+					</a>
+					<h3 id="keyboard">Клавиатура</h3>
+					<p>
+						Перейдите на кольцо клавишей Tab. Стрелка вправо открывает следующий кадр, влево — предыдущий. Home
+						выбирает первый снимок, End — последний. Пробел переключает автопоказ. При
+						<code>axis: 'x'</code> работают также стрелки вверх и вниз.
+					</p>
+					<h3 id="touch">Прокрутка на телефоне</h3>
+					<p>
+						В стандартном режиме <code>axis: 'y'</code> можно прокручивать страницу прямо поверх кольца. В режиме
+						<code>axis: 'free'</code> оба направления управляют кольцом. Для прокрутки страницы начните жест за
+						краем холста.
+					</p>
+				</section>
+
+				<section class="chapter" id="autoplay" data-search="таймер пауза автовоспроизведение скорость">
+					<h2>Автопоказ</h2>
+					<p>
+						Пауза между кадрами задаётся параметром <code>interval</code>, длительность поворота —
+						<code>duration</code>. Обе величины указаны в миллисекундах. Когда кольцо остановится, таймер начнёт
+						отсчитывать следующую паузу.
+					</p>
+					<div class="scroll-table">
+						<table>
+							<thead>
+								<tr>
+									<th>Параметр</th>
+									<th>Тип</th>
+									<th>По умолчанию</th>
+									<th>Действие</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr id="option-autoplay">
+									<td><code>autoplay</code></td>
+									<td>boolean</td>
+									<td data-label="По умолчанию"><code>false</code></td>
+									<td>Запускает показ после загрузки. Нужны как минимум два снимка.</td>
+								</tr>
+								<tr id="option-interval">
+									<td><code>interval</code></td>
+									<td>number</td>
+									<td data-label="По умолчанию"><code>4000</code></td>
+									<td>
+										Время между завершением поворота и началом следующего. Допустимо от <code>1</code> до
+										<code>2147483647</code> мс.
+									</td>
+								</tr>
+								<tr id="option-duration">
+									<td><code>duration</code></td>
+									<td>number</td>
+									<td data-label="По умолчанию"><code>1000</code></td>
+									<td>
+										Время перехода на один снимок от <code>0</code> до <code>60000</code> мс. При нуле программное
+										переключение происходит сразу.
+									</td>
+								</tr>
+								<tr id="option-pauseOnHover">
+									<td><code>pauseOnHover</code></td>
+									<td>boolean</td>
+									<td data-label="По умолчанию"><code>true</code></td>
+									<td>
+										Пока указатель мыши над холстом, новый автоматический переход не начнётся. Текущий поворот
+										завершится.
+									</td>
+								</tr>
+								<tr id="option-respectReducedMotion">
+									<td><code>respectReducedMotion</code></td>
+									<td>boolean</td>
+									<td data-label="По умолчанию"><code>true</code></td>
+									<td>
+										Учитывает <code>prefers-reduced-motion</code>. При ограничении движения отключает автоматический
+										старт и анимацию переходов. Кольцо по-прежнему можно вращать вручную.
+									</td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+					<p>
+						Таймер ждёт, пока вы отпустите кольцо, вернётесь на вкладку или прокрутите страницу до галереи. Чтобы
+						остановить показ до явного запуска, вызовите <code>pause()</code>.
+					</p>
+					<pre><code>const slider = new FrodoSlider('#gallery', {
+	autoplay: true,
+	interval: 5000,
+	duration: 800,
+	loop: false
+});</code></pre>
+					<a class="guide-action" href="examples.html#autoplay"><i data-icon="play"></i>Настроить автопоказ</a>
+				</section>
+
+				<section class="chapter" id="ring" data-search="золото золотое кольцо блики сияние ширина глубина свечение">
+					<h2>Обод и гравировка</h2>
+					<p>
+						Чем шире золотой обод, тем меньше диаметр фотографии. Чем глубже кольцо, тем раньше оно закроет
+						снимок при повороте. Задайте размеры при создании слайдера. Яркость гравировки можно менять во время
+						показа с помощью <a href="#method-setGlow">setGlow()</a>.
+					</p>
+					<div class="scroll-table">
+						<table>
+							<thead>
+								<tr>
+									<th>Параметр</th>
+									<th>Тип</th>
+									<th>По умолчанию</th>
+									<th>Действие</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr id="option-rim">
+									<td><code>rim</code></td>
+									<td>number</td>
+									<td data-label="По умолчанию"><code>0.12</code></td>
+									<td>
+										Ширина обода относительно внешнего радиуса. Диапазон от <code>0.05</code> до <code>0.32</code>.
+									</td>
+								</tr>
+								<tr id="option-depth">
+									<td><code>depth</code></td>
+									<td>number</td>
+									<td data-label="По умолчанию"><code>0.14</code></td>
+									<td>
+										Глубина отверстия относительно внешнего диаметра. Диапазон от <code>0.04</code> до
+										<code>0.28</code>.
+									</td>
+								</tr>
+								<tr id="option-inscription">
+									<td><code>inscription</code></td>
+									<td>boolean</td>
+									<td data-label="По умолчанию"><code>true</code></td>
+									<td>
+										Показывает гравировку снаружи и внутри. Для
+										<a href="examples.html#plain">гладкого обода</a> укажите <code>false</code>.
+									</td>
+								</tr>
+								<tr id="option-glow">
+									<td><code>glow</code></td>
+									<td>number</td>
+									<td data-label="По умолчанию"><code>1</code></td>
+									<td>
+										Свечение гравировки от <code>0</code> до <code>2</code>. При нуле остаётся тёмный рисунок.
+									</td>
+								</tr>
+								<tr id="option-renderer">
+									<td><code>renderer</code></td>
+									<td>string</td>
+									<td data-label="По умолчанию"><code>'auto'</code></td>
+									<td>
+										При <code>'auto'</code> используется WebGL 2, если он доступен. Для облегчённой отрисовки
+										укажите <code>'canvas2d'</code>.
+									</td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+					<pre><code>const slider = new FrodoSlider('#gallery', {
+	rim: 0.15,
+	depth: 0.18,
+	glow: 0.6
+});</code></pre>
+				</section>
+
+				<section class="chapter" id="methods" data-search="команды API">
+					<h2>Методы</h2>
+					<p>
+						Методы возвращают сам слайдер, поэтому их можно объединять в цепочки. Например,
+						<code>slider.pause().next()</code> остановит автопоказ и перелистнёт один кадр. Чтобы дождаться
+						завершения поворота, подпишитесь на <a href="#event-settle">frodo:settle</a>.
+					</p>
+					<div class="scroll-table">
+						<table>
+							<thead>
+								<tr>
+									<th>Вызов</th>
+									<th>Результат</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr id="method-next">
+									<td><code>next()</code></td>
+									<td>Перелистывает вперёд на один кадр.</td>
+								</tr>
+								<tr id="method-prev">
+									<td><code>prev()</code></td>
+									<td>Перелистывает назад на один кадр.</td>
+								</tr>
+								<tr id="method-goTo">
+									<td><code>goTo(index)</code></td>
+									<td>
+										Открывает кадр с целым индексом. При зацикливании выбирает короткий путь, при отключённом цикле
+										ограничивает индекс границами списка.
+									</td>
+								</tr>
+								<tr id="method-rotateBy">
+									<td><code>rotateBy(degrees, tiltDegrees = 0)</code></td>
+									<td>
+										Сразу прибавляет переданные углы в градусах и прерывает текущую анимацию. Второй аргумент задаёт
+										дополнительный наклон в режиме <code>free</code>. Доводка не запускается.
+									</td>
+								</tr>
+								<tr id="method-setGlow">
+									<td><code>setGlow(value)</code></td>
+									<td>Устанавливает яркость от <code>0</code> до <code>2</code> и перерисовывает кольцо.</td>
+								</tr>
+								<tr id="method-play">
+									<td><code>play()</code></td>
+									<td>Включает автопоказ. Первый переход начнётся после паузы <code>interval</code>.</td>
+								</tr>
+								<tr id="method-pause">
+									<td><code>pause()</code></td>
+									<td>Останавливает таймер автопоказа. Уже начавшийся переход завершается.</td>
+								</tr>
+								<tr id="method-resize">
+									<td><code>resize()</code></td>
+									<td>
+										Пересчитывает размер холста. Обычно это делает <code>ResizeObserver</code>. Метод пригодится
+										после показа скрытой вкладки интерфейса.
+									</td>
+								</tr>
+								<tr id="method-destroy">
+									<td><code>destroy()</code></td>
+									<td>
+										Отключает обработчики библиотеки, останавливает таймеры и возвращает исходное содержимое
+										контейнера. Для повторного запуска создайте новый экземпляр.
+									</td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+					<h3 id="rapid">Повторные клики по стрелкам</h3>
+					<p>
+						В <a href="#start">примере сверху</a> нажмите правую стрелку. Пока кольцо движется, нажмите ещё раз.
+						Каждый вызов <code>next()</code> или <code>prev()</code> сдвигает цель на один кадр. В момент нажатия
+						кольцо сохраняет текущую скорость. Если новая цель осталась позади, кольцо плавно затормозит и
+						развернётся. Событие <code>frodo:settle</code> придёт один раз в конце непрерывного движения. При
+						<code>duration: 0</code> каждая команда выполняется сразу.
+					</p>
+					<h3 id="tilt">Как задать точный наклон</h3>
+					<p>
+						Метод <code>rotateBy()</code> прибавляет углы к текущему положению. Для наклона нужен
+						<code>axis: 'free'</code>. Второй аргумент задаёт изменение наклона, поэтому из желаемого угла вычтите
+						<code>slider.tilt</code>.
+					</p>
+					<pre><code>const slider = new FrodoSlider('#gallery', { axis: 'free' });
+
+// Установить наклон ровно 25° без смены снимка.
+slider.rotateBy(0, 25 - slider.tilt);</code></pre>
+					<p>Чтобы плавно вернуть кольцо в положение анфас, вызовите <code>slider.goTo(slider.index)</code>.</p>
+				</section>
+
+				<section class="chapter" id="state" data-search="состояние API чтение">
+					<h2>Свойства</h2>
+					<p>
+						Читайте текущее состояние через экземпляр. Значения углов выражены в градусах. Для вывода номера кадра
+						пользователю прибавьте к <code>slider.index</code> единицу.
+					</p>
+					<div class="scroll-table">
+						<table>
+							<thead>
+								<tr>
+									<th>Свойство</th>
+									<th>Значение</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr id="state-index">
+									<td><code>index</code></td>
+									<td>Индекс выбранного снимка от нуля. Меняется, когда кольцо стоит ребром.</td>
+								</tr>
+								<tr id="state-length">
+									<td><code>length</code></td>
+									<td>Количество снимков в списке.</td>
+								</tr>
+								<tr id="state-angle">
+									<td><code>angle</code></td>
+									<td>Текущий угол по основной оси. Может быть отрицательным и накапливается при зацикливании.</td>
+								</tr>
+								<tr id="state-tilt">
+									<td><code>tilt</code></td>
+									<td>Дополнительный угол наклона в режиме <code>free</code>. После доводки равен нулю.</td>
+								</tr>
+								<tr id="state-playing">
+									<td><code>playing</code></td>
+									<td>
+										Включён ли автопоказ. Временная остановка таймера из-за наведения мыши не меняет этот флаг.
+									</td>
+								</tr>
+								<tr id="state-ready">
+									<td><code>ready</code></td>
+									<td>
+										Промис, который возвращает экземпляр после завершения загрузки всех кадров. Ошибки отдельных
+										изображений доступны в <code>frodo:error</code>.
+									</td>
+								</tr>
+								<tr id="state-options">
+									<td><code>options</code></td>
+									<td>
+										Текущий объект настроек, защищённый от записи. После <code>setGlow()</code> читайте его заново.
+									</td>
+								</tr>
+								<tr id="state-renderer">
+									<td><code>renderer</code></td>
+									<td>
+										Активный способ отрисовки кольца — <code>'webgl2'</code> или <code>'canvas2d'</code>. После
+										<code>destroy()</code> равен <code>null</code>.
+									</td>
+								</tr>
+								<tr id="state-canvas">
+									<td><code>canvas</code></td>
+									<td>
+										Видимый элемент <code>&lt;canvas class="frodo-slider"&gt;</code>. Для передачи фокуса вызовите
+										<code>slider.canvas.focus()</code>.
+									</td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+				</section>
+
+				<section class="chapter" id="events" data-search="CustomEvent обработчики слушатели">
+					<h2>События</h2>
+					<p>
+						Подпишитесь на события через <code>addEventListener()</code> на самом контейнере. События не всплывают.
+						В каждом <code>event.detail</code> доступны <code>slider</code>, <code>index</code>,
+						<code>angle</code> и <code>tilt</code>.
+					</p>
+					<div class="scroll-table">
+						<table>
+							<thead>
+								<tr>
+									<th>Событие</th>
+									<th>Момент вызова</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr id="event-ready">
+									<td><code>frodo:ready</code></td>
+									<td>Завершились все попытки загрузки изображений.</td>
+								</tr>
+								<tr id="event-error">
+									<td><code>frodo:error</code></td>
+									<td>
+										Изображение не открылось. В этом событии <code>index</code> указывает на проблемный кадр, а
+										<code>src</code> содержит его адрес.
+									</td>
+								</tr>
+								<tr id="event-dragstart">
+									<td><code>frodo:dragstart</code></td>
+									<td>Началось перетаскивание кольца.</td>
+								</tr>
+								<tr id="event-dragend">
+									<td><code>frodo:dragend</code></td>
+									<td>Завершился жест. Доводка ещё может продолжить движение.</td>
+								</tr>
+								<tr id="event-rotate">
+									<td><code>frodo:rotate</code></td>
+									<td>
+										Обновился угол или наклон. Событие вызывается часто, поэтому избегайте тяжёлых операций в
+										обработчике.
+									</td>
+								</tr>
+								<tr id="event-change">
+									<td><code>frodo:change</code></td>
+									<td>
+										Сменился индекс снимка. В <code>previous</code> передан прежний индекс. При обратном жесте может
+										вернуться предыдущий кадр.
+									</td>
+								</tr>
+								<tr id="event-settle">
+									<td><code>frodo:settle</code></td>
+									<td>
+										Закончилось движение по команде или доводка. При ручном вращении с
+										<code>snap: false</code> окончание жеста отслеживайте через <code>frodo:dragend</code>.
+									</td>
+								</tr>
+								<tr id="event-play">
+									<td><code>frodo:play</code></td>
+									<td>Метод <code>play()</code> включил автопоказ.</td>
+								</tr>
+								<tr id="event-pause">
+									<td><code>frodo:pause</code></td>
+									<td>
+										Автопоказ отключился, например после вызова <code>pause()</code> или на последнем снимке без
+										зацикливания.
+									</td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+					<pre><code>const host = document.querySelector('#gallery');
+host.addEventListener('frodo:change', ({ detail }) =&gt; {
+	console.log('Кадр', detail.previous + 1, '→', detail.index + 1);
+});
+host.addEventListener('frodo:settle', ({ detail }) =&gt; {
+	console.log('Остановка на угле', detail.angle);
+});</code></pre>
+				</section>
+
+				<section class="chapter" id="recipes" data-search="готовые примеры кнопки обработчики">
+					<h2>Примеры интеграции</h2>
+					<h3 id="arrows">Стрелки и точки</h3>
+					<p>
+						По умолчанию слайдер помещает стрелки и точки в один ряд под кольцом. Для галереи из
+						<a href="#start">быстрого старта</a> замените строку инициализации этим вызовом.
+						Чтобы оставить только точки, задайте <code>arrows: false</code>. Чтобы оставить только стрелки,
+						задайте <code>dots: false</code>.
+					</p>
+					<pre><code>const slider = new FrodoSlider('#gallery', {
+	arrows: true,
+	dots: true,
+	autoplay: true,
+	interval: 4000,
+	loop: false
+});</code></pre>
+					<p>
+						Для настройки кнопок достаточно стилей страницы. Этот пример меняет цвет активной точки,
+						диаметр стрелок и отступ от кольца только в одной галерее.
+					</p>
+					<pre data-caption="CSS"><code>#gallery {
+	--frodo-accent: #ff7b32;
+	--frodo-arrow-size: 44px;
+	--frodo-offset: 12px;
+	--frodo-gap: 16px;
+}</code></pre>
+					<p>
+						Панель управления имеет класс <code>.frodo-slider__nav</code>, стрелки —
+						<code>.frodo-slider__prev</code> и <code>.frodo-slider__next</code>, ряд точек —
+						<code>.frodo-slider__dots</code>. Чтобы перенести навигацию наверх, задайте контейнеру сетку.
+					</p>
+					<pre data-caption="CSS"><code>#gallery {
+	display: grid;
+	gap: 12px;
+}
+#gallery .frodo-slider__nav {
+	order: -1;
+	margin: 0;
+}</code></pre>
+					<a class="guide-action" href="examples.html#controls">
+						<i data-icon="right"></i>Настроить стрелки и точки
+					</a>
+					<h3 id="replace">Как заменить список снимков</h3>
+					<p>
+						Перед созданием нового экземпляра вызовите <code>destroy()</code>. Если хотите сохранить позицию,
+						ограничьте прежний индекс длиной нового списка. Слайдер заново создаст кнопки для нового набора кадров.
+					</p>
+					<pre><code>const host = document.querySelector('#gallery');
+let slider = new FrodoSlider(host, {
+	slides: ['assets/images/1.jpg', 'assets/images/2.jpg']
+});
+
+function replaceSlides(slides) {
+	if (!slides.length) return;
+	const startIndex = Math.min(slider.index, slides.length - 1);
+	const options = { ...slider.options, slides, startIndex };
+	slider.destroy();
+	slider = new FrodoSlider(host, options);
+}
+
+replaceSlides(['assets/images/4.jpg', 'assets/images/5.jpg']);</code></pre>
+				</section>
+
+				<section class="chapter" id="rendering" data-search="маска просвет фото перекрытие webgl canvas свет">
+					<h2>Геометрия и свет</h2>
+					<p>
+						Поверните кольцо ребром. У ближней и дальней кромок есть отдельные отверстия. Под углом они выглядят как
+						два смещённых эллипса. Библиотека дважды применяет <code>clip()</code>, оставляя фотографию только в их
+						пересечении.
+					</p>
+					<p>
+						Фотография остаётся на месте и сохраняет масштаб даже при диагональном жесте. На середине поворота, при
+						90°, просвет полностью закрыт. В этот момент меняется снимок. После доводки на 180° следующий кадр виден
+						целиком.
+					</p>
+					<h3 id="webgl">Как формируются отражения</h3>
+					<p>
+						WebGL 2 рисует кольцо в отдельном буфере с проверкой глубины. Выпуклый профиль отражает виртуальные
+						источники света и горизонт. Карта освещения общая для колец на странице. На видимом холсте Canvas 2D
+						библиотека сначала рисует кольцо, затем помещает снимок в его просвет.
+					</p>
+					<p>
+						Если WebGL 2 недоступен или графический контекст временно потерян, библиотека рисует обод градиентами в
+						Canvas 2D. При восстановлении контекста в автоматическом режиме она возвращается к объёмному оформлению.
+					</p>
+				</section>
+
+				<section class="chapter" id="faq">
+					<h2>Частые вопросы</h2>
+					<details id="faq-load">
+						<summary>Почему видно кольцо, но внутри нет снимка?</summary>
+						<p>
+							Проверьте адрес файла относительно страницы. Добавьте
+							<a href="#loading">обработчик ошибки загрузки</a>, чтобы увидеть точный адрес. При отключённой доводке
+							кольцо также может остаться ребром. Верните его в исходное положение командой
+							<code>slider.goTo(slider.index)</code>.
+						</p>
+					</details>
+					<details id="faq-tilt">
+						<summary>Как включить наклон или смену кадра по вертикали?</summary>
+						<p>
+							В стандартном режиме вертикальный жест прокручивает страницу. Для наклона включите
+							<a href="#free">свободное вращение</a>. Если нужно перелистывать снимки вверх и вниз, задайте
+							<code>axis: 'x'</code>.
+						</p>
+					</details>
+					<details id="faq-autoplay">
+						<summary>Почему автопоказ не запускается?</summary>
+						<p>
+							Убедитесь, что указано <code>autoplay: true</code>, в списке есть хотя бы два кадра, галерея видна и
+							курсор находится за краем холста. Учитывайте системное ограничение анимации. Если пользователь сам
+							хочет начать показ, привяжите <code>slider.play()</code> к кнопке.
+						</p>
+					</details>
+					<details id="faq-lag">
+						<summary>Как уменьшить нагрузку на смартфоне?</summary>
+						<p>
+							Ограничьте ширину контейнера, подготовьте облегчённые версии фото и сократите список снимков, которые
+							загружаются одновременно. Попробуйте <code>renderer: 'canvas2d'</code> и сравните плавность движения
+							на устройстве.
+						</p>
+					</details>
+					<details id="faq-files">
+						<summary>Что перенести на сервер?</summary>
+						<p>
+							Для варианта из <a href="#start">быстрого старта</a> нужны ваш HTML, фотографии и один файл
+							<code>dist/FrodoSlider.min.js</code>. Сохраните уведомление из <a href="LICENSE">лицензии MIT</a>.
+						</p>
+					</details>
+				</section>
+
+				<section class="chapter" id="rights" data-search="авторство лицензия копирайт толкин права copyright mit">
+					<h2>Авторство и лицензии</h2>
+					<p>В основе образа золотого обода — Кольцо Всевластия из книг Дж. Р. Р. Толкина «Хоббит» и «Властелин колец». FrodoSlider.js — независимый неофициальный проект. На главной странице приведена надпись на Кольце из «Властелина колец». Орнамент на самом ободе нарисован программно.</p>
+					<p>Код распространяется по <a href="LICENSE">лицензии MIT</a>. Права на произведения Толкина, иллюстрации и товарные знаки сохраняются за их правообладателями. Лицензия на код не предоставляет прав на эти материалы.</p>
+					<p>См. <a href="NOTICE.md">уведомление об авторстве</a> и <a href="vendor/inter-LICENSE.txt">лицензию шрифта Inter</a>.</p>
+					<div class="guide-foot">
+						<a href="#start"><i data-icon="book"></i>В начало справочника</a>
+						<a href="examples.html">Настроить свой пример<i data-icon="right"></i></a>
+					</div>
+				</section>
+			</article>
+		</main>
+		<script src="dist/FrodoSlider.min.js"></script>
+		<script src="assets/site.js"></script>
+		<script src="assets/guide.js"></script>
+	</body>
+</html>

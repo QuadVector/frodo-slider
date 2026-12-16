@@ -1,0 +1,24 @@
+# Зависимости и временные файлы сборки
+node_modules/
+.cache/
+coverage/
+*.tsbuildinfo
+*.log
+
+# Локальные настройки
+.env
+.env.*
+!.env.example
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Файлы операционной системы
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# На этот архив ведут кнопки скачивания на страницах сайта
+*.zip
+!/downloads/FrodoSlider-*.zip

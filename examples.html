@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ru">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Примеры и настройки — FrodoSlider.js</title>
+		<meta name="theme-color" content="#070c14" />
+		<link rel="icon" href="assets/mark.svg" type="image/svg+xml" />
+		<link rel="stylesheet" href="assets/site.css" />
+		<link rel="stylesheet" href="assets/lab.css" />
+	</head>
+	<body class="examples">
+		<header class="top">
+			<div class="wrap bar">
+				<a class="brand" href="index.html" aria-label="Главная страница FrodoSlider.js">
+					<img src="assets/mark.svg" alt="" width="34" height="34" />
+					FrodoSlider.js
+				</a>
+				<nav id="navigation" aria-label="Меню">
+					<a href="index.html">Главная</a>
+					<a href="examples.html" aria-current="page">Примеры</a>
+					<a href="docs.html">Документация</a>
+				</nav>
+				<a
+					class="btn glass download"
+					aria-label="Скачать FrodoSlider.js v1.0"
+					href="downloads/FrodoSlider-1.0.zip"
+					download
+				>
+					<i data-icon="download"></i>
+					Скачать v1.0
+				</a>
+				<button class="menu round" aria-label="Меню" aria-controls="navigation" aria-expanded="false">
+					<i data-icon="menu"></i>
+				</button>
+			</div>
+		</header>
+		<main class="wrap lab">
+			<div class="lab-title">
+				<h1>Примеры</h1>
+				<button id="jump-code" type="button" aria-controls="sample-code">
+					<i data-icon="code"></i>
+					К коду
+				</button>
+				<div class="saved">
+					<button id="open-preset">
+						<i data-icon="download"></i>
+						Открыть JSON
+					</button>
+					<input id="preset-file" type="file" accept=".json,application/json" hidden />
+					<button id="save-preset">
+						<i data-icon="download"></i>
+						Сохранить JSON
+					</button>
+				</div>
+			</div>
+			<p id="preset-status" role="status" tabindex="-1"></p>
+			<div class="workbench">
+				<nav id="examples-list" aria-label="Примеры слайдера"></nav>
+				<select id="example-choice" aria-label="Выберите пример"></select>
+
+				<section class="demo" aria-labelledby="example-title">
+					<div class="demo-title">
+						<h2 id="example-title"></h2>
+						<p id="description"></p>
+					</div>
+					<div class="monitor" role="region" aria-label="Пример слайдера">
+						<div id="preview"></div>
+						<div class="angle-control" hidden>
+							<label for="time">Угол</label>
+							<input type="range" min="0" max="180" value="0" id="time" />
+							<output for="time" id="angle">0°</output>
+						</div>
+					</div>
+				</section>
+
+				<aside class="inspector">
+					<header>
+						<h2>Настройки</h2>
+						<button id="reset">
+							<i data-icon="reset"></i>
+							Сбросить
+						</button>
+					</header>
+					<form aria-label="Настройки слайдера"></form>
+					<a class="inline" href="docs.html#options">
+						Все параметры
+						<i data-icon="right"></i>
+					</a>
+				</aside>
+
+				<section class="snippet" id="sample-code" aria-label="Код примера">
+					<header>
+						<div class="tabs" role="group" aria-label="Формат кода">
+							<button data-lang="html" aria-pressed="true">HTML</button>
+							<button data-lang="js" aria-pressed="false">JavaScript</button>
+							<button data-lang="esm" aria-pressed="false">ES-модуль</button>
+							<button data-lang="ts" aria-pressed="false">TypeScript</button>
+							<button data-lang="json" aria-pressed="false">JSON</button>
+						</div>
+						<button id="copy" aria-live="polite" aria-label="Копировать код">
+							<i data-icon="copy"></i>
+							Копировать
+						</button>
+					</header>
+					<pre tabindex="0" aria-label="Код для копирования"><code></code></pre>
+					<p id="code-hint"></p>
+				</section>
+			</div>
+			<noscript>
+				Для настройки примеров включите JavaScript.
+				<a href="docs.html">Открыть справочник</a>
+			</noscript>
+		</main>
+		<footer class="wrap credits">
+			<span>Неофициальный проект по мотивам произведений Дж. Р. Р. Толкина.</span>
+			<a href="docs.html#rights">Авторство и лицензии</a>
+		</footer>
+		<script src="dist/FrodoSlider.min.js"></script>
+		<script src="assets/site.js"></script>
+		<script src="assets/snippets.js"></script>
+		<script src="assets/lab.js"></script>
+	</body>
+</html>

@@ -1,0 +1,396 @@
+@font-face {
+	font-family: Inter;
+	src: url(../vendor/Inter.woff2) format('woff2');
+	font-style: normal;
+	font-weight: 100 900;
+	font-display: swap;
+}
+:root {
+	color-scheme: dark;
+	--ink: #f8f9fd;
+	--muted: #a9b5c5;
+	--line: #ffffff24;
+	--orange: #ff682f;
+	--panel: #101822;
+	--black: #070d15;
+	--nav: 100px;
+	--gutter: 6.25vw;
+	--mono: 'Cascadia Code', Consolas, monospace;
+}
+* {
+	box-sizing: border-box;
+}
+html {
+	scroll-padding-top: calc(var(--nav) + 24px);
+}
+body {
+	margin: 0;
+	color: var(--ink);
+	font:
+		16px/1.5 Inter,
+		Arial,
+		sans-serif;
+	background: var(--black);
+	-webkit-font-smoothing: antialiased;
+}
+h1,
+h2,
+h3,
+p,
+pre {
+	margin: 0;
+}
+::selection {
+	background: #ff632d73;
+	color: white;
+}
+a {
+	color: inherit;
+	text-decoration: none;
+}
+button,
+input,
+textarea,
+select {
+	font: inherit;
+	color: inherit;
+}
+button,
+select {
+	cursor: pointer;
+}
+button {
+	border: 0;
+	background: transparent;
+	padding: 0;
+}
+button:focus-visible,
+a:focus-visible,
+summary:focus-visible,
+input:focus-visible,
+select:focus-visible {
+	outline: 2px solid #ff966c;
+	outline-offset: 5px;
+}
+.wrap {
+	width: min(calc(100% - var(--gutter) * 2), 1640px);
+	margin-inline: auto;
+}
+.top {
+	position: sticky;
+	z-index: 20;
+	top: 0;
+	background: #070d15ed;
+	backdrop-filter: blur(20px);
+	border-bottom: 1px solid var(--line);
+}
+.bar {
+	height: var(--nav);
+	display: grid;
+	grid-template-columns: 1fr auto 1fr;
+	align-items: center;
+}
+.brand {
+	font-size: clamp(23px, 1.9vw, 31px);
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	font-weight: 680;
+	letter-spacing: -0.046em;
+	justify-self: start;
+}
+.brand img {
+	width: 1.28em;
+	height: 1.28em;
+}
+.bar nav {
+	display: flex;
+	gap: clamp(28px, 3.05vw, 58px);
+	align-items: center;
+	font-size: 15px;
+	font-weight: 490;
+	letter-spacing: -0.02em;
+}
+.bar nav a {
+	position: relative;
+	color: #e3e7ed;
+	transition: color 0.2s;
+	padding-block: 12px;
+}
+.bar nav a[aria-current] {
+	color: white;
+}
+.bar nav a[aria-current]:after {
+	content: '';
+	position: absolute;
+	bottom: 2px;
+	left: 0;
+	right: 0;
+	height: 2px;
+	background: var(--orange);
+	border-radius: 8px;
+}
+.bar nav a:hover,
+.inline:hover {
+	color: #ff9062;
+}
+[data-icon] {
+	display: inline-flex;
+	flex: none;
+	font-style: normal;
+}
+[data-icon] svg {
+	width: 1.32em;
+	height: 1.32em;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 1.7;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+/* Контраст даёт заливка. Подложка не размывает кадры видео и 3D-переходов.
+		Контур фокуса появляется без задержки при навигации с клавиатуры. */
+.btn,
+.round,
+.inline {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 11px;
+	font-weight: 540;
+	letter-spacing: -0.018em;
+	transition:
+		background-color 0.2s,
+		border-color 0.2s,
+		color 0.2s,
+		transform 0.2s;
+	white-space: nowrap;
+}
+.btn,
+.round {
+	border: 1px solid transparent;
+	border-radius: 100px;
+}
+.btn {
+	padding: 0 27px;
+	min-height: 56px;
+	font-size: 16px;
+}
+.glass,
+.round {
+	border-color: #ffffff61;
+	background: #06101c9c;
+	color: white;
+}
+.primary {
+	background: var(--orange);
+	color: #160e0a;
+	font-weight: 610;
+	border-color: #ff793c;
+}
+.primary:hover {
+	background: #ff844e;
+}
+.glass:hover,
+.round:hover {
+	border-color: #ffffffaa;
+	background: #1a2e42bc;
+}
+.download {
+	font-size: 14px;
+	min-height: 44px;
+	padding-inline: 20px;
+	justify-self: end;
+	gap: 10px;
+}
+.round {
+	width: 46px;
+	height: 46px;
+}
+.menu {
+	display: none;
+}
+.inline {
+	color: var(--orange);
+	font-size: 15px;
+}
+pre {
+	overflow: auto;
+	tab-size: 4;
+}
+code,
+pre {
+	font: 14px/1.65 var(--mono);
+}
+pre code {
+	color: #e2e8f1;
+}
+pre .string {
+	color: #9edfd5;
+}
+pre .keyword {
+	color: #ff9467;
+}
+pre .number {
+	color: #bbbdff;
+}
+[hidden] {
+	display: none !important;
+}
+@media (min-width: 1650px) {
+	:root {
+		--nav: 120px;
+	}
+	.btn:not(.download) {
+		font-size: 18px;
+		min-height: 62px;
+		padding-inline: 31px;
+	}
+	.bar nav,
+	.download {
+		font-size: 17px;
+	}
+	.download {
+		min-height: 50px;
+		padding-inline: 25px;
+	}
+}
+@media (max-width: 1100px) {
+	:root {
+		--gutter: 5vw;
+		--nav: 82px;
+	}
+	.bar nav {
+		gap: 26px;
+		font-size: 14px;
+	}
+	.btn:not(.download) {
+		font-size: 15px;
+		min-height: 51px;
+		padding-inline: 21px;
+	}
+}
+@media (max-width: 800px) {
+	:root {
+		--nav: 74px;
+	}
+	.bar {
+		display: flex;
+		gap: 12px;
+	}
+	.menu {
+		display: flex;
+		width: 40px;
+		height: 40px;
+	}
+	.brand {
+		margin-right: auto;
+		gap: 7px;
+	}
+	.download {
+		font-size: 12px;
+		padding-inline: 14px;
+		min-height: 39px;
+		gap: 6px;
+	}
+	.bar nav {
+		display: none;
+		position: absolute;
+		top: calc(100% - 2px);
+		right: var(--gutter);
+		width: min(270px, 90%);
+		border: 1px solid var(--line);
+		border-radius: 18px;
+		padding: 12px 24px 18px;
+		background: #0b131ffb;
+		box-shadow: 0 18px 56px #0008;
+		font-size: 16px;
+	}
+	.bar nav.open {
+		display: flex;
+		align-items: start;
+		gap: 4px;
+		flex-direction: column;
+	}
+	.bar nav a {
+		padding: 10px 0;
+	}
+	.btn:not(.download) {
+		padding-inline: 19px;
+		font-size: 14px;
+		min-height: 48px;
+		gap: 9px;
+	}
+}
+@media (max-width: 400px) {
+	.brand {
+		font-size: 20px;
+	}
+	.bar {
+		gap: 7px;
+	}
+	.download {
+		padding-inline: 11px;
+	}
+	.btn:not(.download) {
+		padding-inline: 14px;
+		font-size: 13px;
+		gap: 6px;
+	}
+}
+@media (max-width: 430px) {
+	.download {
+		font-size: 0;
+		gap: 0;
+		min-height: 39px;
+		width: 39px;
+	}
+	.download i {
+		font-size: 15px;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::after,
+	*::before {
+		transition: none !important;
+		animation: none !important;
+		scroll-behavior: auto !important;
+	}
+}
+
+/* Сохраняем видимый фокус после переключения статуса иконки. */
+:focus-visible {
+	outline: 2px solid #ffab84;
+	outline-offset: 4px;
+}
+@media (pointer: coarse) {
+	.menu,
+	.download {
+		min-height: 44px;
+		min-width: 44px;
+	}
+}
+@media (forced-colors: active) {
+	button,
+	.btn {
+		border: 1px solid ButtonText;
+	}
+}
+
+.credits {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px 28px;
+	align-items: center;
+	justify-content: space-between;
+	border-top: 1px solid var(--line);
+	font-size: 14px;
+	color: var(--muted);
+	padding-block: 27px 38px;
+}
+.credits a {
+	color: #ffac80;
+	text-decoration: underline;
+	text-underline-offset: 4px;
+}
